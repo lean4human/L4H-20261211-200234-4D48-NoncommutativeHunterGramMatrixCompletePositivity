@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200234-4D48-NoncommutativeHunterGramMatrixCompletePositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $W_{n,d}$ be the set of words of length $d$ in the letters $x_1,\\ldots,x_n$. Let $\\alpha$ be abelianization, which sends each word to the commutative monomial with the same letter multiplicities. Write $m_i(w)$ for the number of occurrences of $x_i$ in $w$, and let $u^*$ be the reversal of $u$. For $u,v\\in W_{n,d}$, define the real matrix $G_{n,d}$ by\n\n$$\n(G_{n,d})_{u,v}\n=\\frac{1}{\\left|\\alpha^{-1}\\!\\left(\\alpha(u^*v)\\right)\\right|}\n=\\frac{\\prod_{i=1}^{n}\\bigl(m_i(u)+m_i(v)\\bigr)!}{(2d)!}.\n$$\n\nThe conjecture asserts that for every pair of positive integers $n,d$, the matrix $G_{n,d}$ is completely positive. That is, there exist a finite number of rows $r$ and a real matrix $S\\in\\mathbb{R}^{r\\times n^d}$ with columns indexed by $W_{n,d}$ and every entry nonnegative, such that $G_{n,d}=S^{\\mathsf T}S$.",
+          "title": "Complete positivity of the noncommutative Hunter Gram matrices",
+          "value": "A nonnegative factor of the word Gram matrix yields a sum of Hermitian squares of polynomials with nonnegative coefficients for each even degree noncommutative complete homogeneous symmetric polynomial."
+        },
+        "zh": {
+          "statement": "设 $W_{n,d}$ 为字母 $x_1,\\ldots,x_n$ 构成的所有长度为 $d$ 的词。设 $\\alpha$ 为交换化映射，它把每个词送到具有相同字母重数的交换单项式。记 $m_i(w)$ 为字母 $x_i$ 在词 $w$ 中出现的次数，记 $u^*$ 为将 $u$ 中的字母逆序排列所得的词。对 $u,v\\in W_{n,d}$，定义实矩阵 $G_{n,d}$ 的条目如下。\n\n$$\n(G_{n,d})_{u,v}\n=\\frac{1}{\\left|\\alpha^{-1}\\!\\left(\\alpha(u^*v)\\right)\\right|}\n=\\frac{\\prod_{i=1}^{n}\\bigl(m_i(u)+m_i(v)\\bigr)!}{(2d)!}.\n$$\n\n猜想断言，对每一对正整数 $n,d$，矩阵 $G_{n,d}$ 都是完全正的。也就是说，存在有限行数 $r$ 及实矩阵 $S\\in\\mathbb{R}^{r\\times n^d}$，其列由 $W_{n,d}$ 索引且每个条目都非负，并满足 $G_{n,d}=S^{\\mathsf T}S$。",
+          "title": "非交换 Hunter 格拉姆矩阵的完全正性",
+          "value": "词的格拉姆矩阵若有逐项非负的因子，每个偶数次非交换完全齐次对称多项式便可写成若干系数非负的多项式的厄米平方之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephan Ramon Garcia",
+          "Jurij Volčič"
+        ],
+        "locator": "Section Four, page twelve, Conjecture Four dot Six and the preceding definition of complete positivity. Equation Five on page three defines the matrix using the fibre count in Equation Two on page two.",
+        "path": "README.md",
+        "prior_credit": "Garcia and Volčič posed the conjecture, reported checks for small parameters, and proved positive semidefiniteness and the rank formula for the word Gram matrix in Proposition Two dot One.",
+        "revision": "5075550b57a01df11c42788b3c2836247fb9d15a",
+        "sha256": "469b15622c0fbb4011bb1d0b5c2336745d87b44b162245f07ac3fbbceab13d44"
+      },
+      "state": "preparing",
+      "target_digest": "74138d0692fec4634895de8f5432d0223fd1d58b877141a31ffade4af5d8b812"
+    }
+  }
 }
