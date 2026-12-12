@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypotheses retain the one-letter and length-one cases. The paper uses positive degree and alphabet parameters in its word matrix construction.",
+      "clause": "positive-parameters",
+      "conclusion": "A factorization is required for each admissible pair, with a witness that may depend on the pair.",
+      "definitions": "The parameters count letters in the alphabet and positions in each word, respectively.",
+      "dependencies": "The parameter clause uses natural numbers and strict order, with no operator or dimension hypotheses.",
+      "hypotheses": "Strict positivity of each natural number gives the positive integer parameters of the published statement.",
+      "nonvacuity": "Both positivity hypotheses hold at alphabet size one and word length one, so the quantified domain is inhabited.",
+      "quantifiers": "The alphabet size and word length are universally quantified before the existential matrix witness.",
+      "scope_and_credit": "Garcia and Volčič quantify over both parameters in Conjecture Four dot Six on page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-letter alphabet gives exactly one word. At length one the word indices are in bijection with the letters.",
+      "clause": "word-index-set",
+      "conclusion": "The same full word type indexes both axes of the Gram matrix and the columns of the factor.",
+      "definitions": "A function from the finite position type to the finite alphabet type specifies the letter at every position.",
+      "dependencies": "Finite function indexing realizes the words of Equation Five. Choosing lexicographic order amounts to numbering the same indices.",
+      "hypotheses": "Every letter lies in the alphabet and every word has the prescribed length. Letters may repeat.",
+      "nonvacuity": "The constant word at the first letter supplies an index for every admissible pair.",
+      "quantifiers": "For each admissible pair the word indices range over all functions from positions to letters.",
+      "scope_and_credit": "This is the word matrix in Section Two of Garcia and Volčič, with words of equal multiplicities retained as separate indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absent letters contribute the factorial of zero. Reversing a one-letter word or a constant word leaves the count data unchanged.",
+      "clause": "gram-entry",
+      "conclusion": "The reciprocal multinomial fibre size is the real product of the factorials of the summed counts divided by the factorial of the doubled length.",
+      "definitions": "The involution reverses a word. Abelianization of the concatenation has per-letter multiplicities equal to the sums of the two counts.",
+      "dependencies": "Equation Two gives the fibre size in Equation Five. Lean uses finite enumeration and multiset count for the same expression.",
+      "hypotheses": "Each word has the prescribed length, so the concatenation has twice that length. The factorial in the denominator is positive.",
+      "nonvacuity": "The original concatenation belongs to its own fibre. The factorial expression therefore gives an actual positive entry for each pair.",
+      "quantifiers": "The entry formula applies to every ordered pair of word indices, including pairs with identical words.",
+      "scope_and_credit": "Equations Two and Five are due to the cited original paper. The count formula specializes those definitions to the exact word matrix of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper prescribes no particular number of rows. Empty rows give a zero transpose product while each Gram diagonal entry is positive.",
+      "clause": "finite-real-factor",
+      "conclusion": "The witness is a real matrix with one column per word, and it must also satisfy the sign and product conditions.",
+      "definitions": "The row type consists of the chosen number of indices, and the columns are indexed by all words. The entries are real.",
+      "dependencies": "Every finite row set can be enumerated by a finite initial segment while preserving the transpose product.",
+      "hypotheses": "The row count is finite and the column domain consists of the prescribed words.",
+      "nonvacuity": "The positive diagonal entries force any successful factor to have rows, even for the single-word case.",
+      "quantifiers": "A finite row count and a single matrix are chosen after the alphabet size and length are fixed.",
+      "scope_and_credit": "The factor shape belongs to the definition of complete positivity preceding Conjecture Four dot Six. The problem asks for existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries are permitted. The sign condition applies without change to a factor with one column.",
+      "clause": "entrywise-nonnegative",
+      "conclusion": "All entries of the factor are greater than or equal to zero, as required by the paper’s definition.",
+      "definitions": "The order restriction concerns each individual real coefficient of the factor.",
+      "dependencies": "The inequalities are ordinary inequalities in the ordered field of real numbers.",
+      "hypotheses": "The condition is applied to entries of the real factor with the previously specified row and column domains.",
+      "nonvacuity": "The factor must also produce the prescribed positive Gram entries, so the full witness condition requires a nonzero factor.",
+      "quantifiers": "Nonnegativity is required for every row and every word column of the same existential matrix.",
+      "scope_and_credit": "The entrywise condition is the strengthening asked for by Garcia and Volčič after Proposition Two dot One established positive semidefiniteness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The multiplication uses the same row count in every entry, including the diagonal and the single-word case.",
+      "clause": "transpose-product",
+      "conclusion": "The transpose multiplied by the factor equals the full original Gram matrix.",
+      "definitions": "The adjoint of a real matrix is its transpose. The indicated product has the word set on both axes.",
+      "dependencies": "Matrix transpose and multiplication over the reals encode the exact identity, including all entries.",
+      "hypotheses": "The factor has real entries and finite rows, so each transpose-product entry is a finite sum of row products.",
+      "nonvacuity": "The fixed matrix has positive diagonal entries, giving an equality constraint that excludes zero factors.",
+      "quantifiers": "The equality holds as a matrix identity for the factor chosen at each fixed parameter pair.",
+      "scope_and_credit": "This is the factorization in the definition of complete positivity on page twelve. The Hermitian-square observation in the following paragraph is a consequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9504471a66086be13fbf5ae69fcbe6164f89a56aa7041933aa55c2bf60c29bf3",
+  "repository": "lean4human/L4H-20261211-200234-4D48-NoncommutativeHunterGramMatrixCompletePositivity",
+  "reviewer_operation": "site-review-qqX8ywSWn5ARaqETHw627cZKk4IIWw3wYSZlmiiYwpc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the original question, the preceding complete-positivity definition, and the two numbered formulas needed to recover the entries. The frozen statement covers the full parameter range and preserves the word indexing, the reciprocal fibre count, the existential real factor, all entrywise inequalities and the matrix equality. The separate operator kernel conjecture and the reported small-parameter checks establish different claims.",
+  "source_digest": "469b15622c0fbb4011bb1d0b5c2336745d87b44b162245f07ac3fbbceab13d44",
+  "target_id": "proposition"
+}
