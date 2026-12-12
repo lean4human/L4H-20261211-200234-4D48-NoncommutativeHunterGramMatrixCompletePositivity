@@ -24,6 +24,30 @@
           "value": "词的格拉姆矩阵若有逐项非负的因子，每个偶数次非交换完全齐次对称多项式便可写成若干系数非负的多项式的厄米平方之和。"
         }
       },
+      "review": {
+        "boundary_cases": "Alphabet size one and length one are both included, and absent letters have zero count. The factorial of twice the length is positive. The source leaves the number of rows to the witness.",
+        "correspondence": {
+          "conclusion": "For each pair of parameters there exists a finite real factor whose transpose multiplied by itself is the entire word Gram matrix.",
+          "correspondence": "Equations Two and Five give the real entry formula in the target, and the definition preceding the conjecture gives the finite-factor and nonnegative-entry obligations.",
+          "definitions": "Words are finite functions from positions to letters. Multiset counts retain precisely the multiplicities of abelianization. Reversal preserves these counts. The reciprocal multinomial formula gives the real Gram entries.",
+          "hypotheses": "The alphabet size and word length are positive integers. The factor lies over the reals and each of its entries must be nonnegative.",
+          "reviewer": "site-review-qqX8ywSWn5ARaqETHw627cZKk4IIWw3wYSZlmiiYwpc",
+          "scope": "The target covers the complete word matrix for all positive parameters. Conjecture Four dot Five addresses a separate operator kernel equality, and the subsequent Hermitian-square observation is a consequence of Conjecture Four dot Six.",
+          "source_statement": "Conjecture Four dot Six on page twelve of the revised Garcia and Volčič preprint asks for complete positivity of the word Gram matrix for every positive alphabet size and word length."
+        },
+        "dependencies": "The source entry uses the multinomial count in Equation Two and the word matrix in Equation Five. The target uses Mathlib for finite functions, counts, factorials and matrix multiplication.",
+        "domains": "Alphabet indices, word positions and factor rows are finite index types. Counts and factorials are natural numbers. The Gram entries and factor entries lie in the reals.",
+        "evidence": {
+          "audit_sha256": "d98fa53359ef2b9e991a99098d54b6753dac2ab9b4cb0b54182899d1624ac6a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9504471a66086be13fbf5ae69fcbe6164f89a56aa7041933aa55c2bf60c29bf3"
+        },
+        "nonvacuity": "There is a constant word at every positive alphabet size and length. In particular the diagonal entries are positive and require a genuine factorization.",
+        "preparer": "site-publication-5075550b57a01df11c42788b3c2836247fb9d15a",
+        "reviewer": "site-review-qqX8ywSWn5ARaqETHw627cZKk4IIWw3wYSZlmiiYwpc",
+        "source_sha256": "469b15622c0fbb4011bb1d0b5c2336745d87b44b162245f07ac3fbbceab13d44",
+        "target_digest": "74138d0692fec4634895de8f5432d0223fd1d58b877141a31ffade4af5d8b812"
+      },
       "source": {
         "authors": [
           "Stephan Ramon Garcia",
@@ -35,7 +59,7 @@
         "revision": "5075550b57a01df11c42788b3c2836247fb9d15a",
         "sha256": "469b15622c0fbb4011bb1d0b5c2336745d87b44b162245f07ac3fbbceab13d44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "74138d0692fec4634895de8f5432d0223fd1d58b877141a31ffade4af5d8b812"
     }
   }

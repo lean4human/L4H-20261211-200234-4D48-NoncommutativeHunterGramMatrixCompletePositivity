@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The alphabet size $n$ and the word length $d$ are positive integers.",
+      "id": "positive-parameters",
+      "lean_fragment": "∀ n d : ℕ, 0 < n → 0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W_{n,d}$ be the set of words of length $d$ in the letters $x_1,\\ldots,x_n$.",
+      "id": "word-index-set",
+      "lean_fragment": "(w : Fin d → Fin n) (i : Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\alpha$ be abelianization, which sends each word to the commutative monomial with the same letter multiplicities. Write $m_i(w)$ for the number of occurrences of $x_i$ in $w$, and let $u^*$ be the reversal of $u$. For $u,v\\in W_{n,d}$, define the real matrix $G_{n,d}$ by\n\n$$\n(G_{n,d})_{u,v}\n=\\frac{1}{\\left|\\alpha^{-1}\\!\\left(\\alpha(u^*v)\\right)\\right|}\n=\\frac{\\prod_{i=1}^{n}\\bigl(m_i(u)+m_i(v)\\bigr)!}{(2d)!}.\n$$",
+      "id": "gram-entry",
+      "lean_fragment": "let multiplicity (w : Fin d → Fin n) (i : Fin n) : ℕ :=\n      Multiset.count i (List.ofFn w : Multiset (Fin n))\n    let gram : Matrix (Fin d → Fin n) (Fin d → Fin n) ℝ := fun u v =>\n      (Finset.univ.prod fun i : Fin n =>\n        (Nat.factorial (multiplicity u i + multiplicity v i) : ℝ)) /\n        (Nat.factorial (2 * d) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist a finite number of rows $r$ and a real matrix $S\\in\\mathbb{R}^{r\\times n^d}$ with columns indexed by $W_{n,d}$",
+      "id": "finite-real-factor",
+      "lean_fragment": "∃ (r : ℕ) (S : Matrix (Fin r) (Fin d → Fin n) ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with columns indexed by $W_{n,d}$ and every entry nonnegative",
+      "id": "entrywise-nonnegative",
+      "lean_fragment": "(∀ k w, 0 ≤ S k w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $G_{n,d}=S^{\\mathsf T}S$.",
+      "id": "transpose-product",
+      "lean_fragment": "S.transpose * S = gram",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5075550b57a01df11c42788b3c2836247fb9d15a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for an entrywise nonnegative real factor for every positive alphabet size and word length, using the reciprocal abelianization fibre sizes for the word Gram entries.",
+      "credit": "Stephan Ramon Garcia and Jurij Volčič posed Conjecture Four dot Six, proved positive semidefiniteness and recorded examples for small parameters. The fixed Trureturing development supplies the factorial moment identity and positive weights used in the later derivation.",
+      "motivation": "A nonnegative factor of the word Gram matrix would express every even-degree noncommutative complete homogeneous symmetric polynomial as a sum of Hermitian squares of polynomials with nonnegative coefficients.",
+      "statement": "Let $W_{n,d}$ be the set of words of length $d$ in the letters $x_1,\\ldots,x_n$. Let $\\alpha$ be abelianization, which sends each word to the commutative monomial with the same letter multiplicities. Write $m_i(w)$ for the number of occurrences of $x_i$ in $w$, and let $u^*$ be the reversal of $u$. For $u,v\\in W_{n,d}$, define the real matrix $G_{n,d}$ by\n\n$$\n(G_{n,d})_{u,v}\n=\\frac{1}{\\left|\\alpha^{-1}\\!\\left(\\alpha(u^*v)\\right)\\right|}\n=\\frac{\\prod_{i=1}^{n}\\bigl(m_i(u)+m_i(v)\\bigr)!}{(2d)!}.\n$$\n\nThe conjecture asserts that for every pair of positive integers $n,d$, the matrix $G_{n,d}$ is completely positive. That is, there exist a finite number of rows $r$ and a real matrix $S\\in\\mathbb{R}^{r\\times n^d}$ with columns indexed by $W_{n,d}$ and every entry nonnegative, such that $G_{n,d}=S^{\\mathsf T}S$.",
+      "title": "Complete positivity of the noncommutative Hunter Gram matrices"
+    },
+    "zh": {
+      "contribution": "形式化陈述对每个正的字母表大小和词长要求存在逐项非负的实因子，矩阵条目按交换化纤维大小的倒数确定。",
+      "credit": "Stephan Ramon Garcia 与 Jurij Volčič 提出了猜想四点六，证明了半正定性并给出小参数例子。后续推导使用 Trureturing 固定版本中的阶乘矩恒等式及权重正性。",
+      "motivation": "词格拉姆矩阵若有逐项非负的因子，每个偶数次非交换完全齐次对称多项式都可以写成若干系数非负的多项式的厄米平方之和。",
+      "statement": "设 $W_{n,d}$ 为字母 $x_1,\\ldots,x_n$ 构成的所有长度为 $d$ 的词。设 $\\alpha$ 为交换化映射，它把每个词送到具有相同字母重数的交换单项式。记 $m_i(w)$ 为字母 $x_i$ 在词 $w$ 中出现的次数，记 $u^*$ 为将 $u$ 中的字母逆序排列所得的词。对 $u,v\\in W_{n,d}$，定义实矩阵 $G_{n,d}$ 的条目如下。\n\n$$\n(G_{n,d})_{u,v}\n=\\frac{1}{\\left|\\alpha^{-1}\\!\\left(\\alpha(u^*v)\\right)\\right|}\n=\\frac{\\prod_{i=1}^{n}\\bigl(m_i(u)+m_i(v)\\bigr)!}{(2d)!}.\n$$\n\n猜想断言，对每一对正整数 $n,d$，矩阵 $G_{n,d}$ 都是完全正的。也就是说，存在有限行数 $r$ 及实矩阵 $S\\in\\mathbb{R}^{r\\times n^d}$，其列由 $W_{n,d}$ 索引且每个条目都非负，并满足 $G_{n,d}=S^{\\mathsf T}S$。",
+      "title": "非交换 Hunter 格拉姆矩阵的完全正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200234-4D48-NoncommutativeHunterGramMatrixCompletePositivity",
+  "review_scope": {
+    "boundary_cases": "Alphabet size one and length one are both included, and absent letters have zero count. The factorial of twice the length is positive. The source leaves the number of rows to the witness.",
+    "correspondence": {
+      "conclusion": "For each pair of parameters there exists a finite real factor whose transpose multiplied by itself is the entire word Gram matrix.",
+      "correspondence": "Equations Two and Five give the real entry formula in the target, and the definition preceding the conjecture gives the finite-factor and nonnegative-entry obligations.",
+      "definitions": "Words are finite functions from positions to letters. Multiset counts retain precisely the multiplicities of abelianization. Reversal preserves these counts. The reciprocal multinomial formula gives the real Gram entries.",
+      "hypotheses": "The alphabet size and word length are positive integers. The factor lies over the reals and each of its entries must be nonnegative.",
+      "reviewer": "site-review-qqX8ywSWn5ARaqETHw627cZKk4IIWw3wYSZlmiiYwpc",
+      "scope": "The target covers the complete word matrix for all positive parameters. Conjecture Four dot Five addresses a separate operator kernel equality, and the subsequent Hermitian-square observation is a consequence of Conjecture Four dot Six.",
+      "source_statement": "Conjecture Four dot Six on page twelve of the revised Garcia and Volčič preprint asks for complete positivity of the word Gram matrix for every positive alphabet size and word length."
+    },
+    "dependencies": "The source entry uses the multinomial count in Equation Two and the word matrix in Equation Five. The target uses Mathlib for finite functions, counts, factorials and matrix multiplication.",
+    "domains": "Alphabet indices, word positions and factor rows are finite index types. Counts and factorials are natural numbers. The Gram entries and factor entries lie in the reals.",
+    "nonvacuity": "There is a constant word at every positive alphabet size and length. In particular the diagonal entries are positive and require a genuine factorization.",
+    "preparer": "site-publication-5075550b57a01df11c42788b3c2836247fb9d15a",
+    "reviewer": "site-review-qqX8ywSWn5ARaqETHw627cZKk4IIWw3wYSZlmiiYwpc",
+    "source_sha256": "469b15622c0fbb4011bb1d0b5c2336745d87b44b162245f07ac3fbbceab13d44",
+    "target_digest": "74138d0692fec4634895de8f5432d0223fd1d58b877141a31ffade4af5d8b812"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephan Ramon Garcia",
+      "Jurij Volčič"
+    ],
+    "locator": "Section Four, page twelve, Conjecture Four dot Six and the preceding definition of complete positivity. Equation Five on page three defines the matrix using the fibre count in Equation Two on page two.",
+    "path": "README.md",
+    "prior_credit": "Garcia and Volčič posed the conjecture, reported checks for small parameters, and proved positive semidefiniteness and the rank formula for the word Gram matrix in Proposition Two dot One.",
+    "revision": "5075550b57a01df11c42788b3c2836247fb9d15a",
+    "sha256": "469b15622c0fbb4011bb1d0b5c2336745d87b44b162245f07ac3fbbceab13d44"
+  },
+  "source_digest": "469b15622c0fbb4011bb1d0b5c2336745d87b44b162245f07ac3fbbceab13d44",
+  "sources": {
+    "README.md": {
+      "sha256": "469b15622c0fbb4011bb1d0b5c2336745d87b44b162245f07ac3fbbceab13d44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, 0 < n → 0 < d →\n    let multiplicity (w : Fin d → Fin n) (i : Fin n) : ℕ :=\n      Multiset.count i (List.ofFn w : Multiset (Fin n))\n    let gram : Matrix (Fin d → Fin n) (Fin d → Fin n) ℝ := fun u v =>\n      (Finset.univ.prod fun i : Fin n =>\n        (Nat.factorial (multiplicity u i + multiplicity v i) : ℝ)) /\n        (Nat.factorial (2 * d) : ℝ)\n    ∃ (r : ℕ) (S : Matrix (Fin r) (Fin d → Fin n) ℝ),\n      (∀ k w, 0 ≤ S k w) ∧ S.transpose * S = gram\n",
+    "state": "preparing",
+    "target_digest": "74138d0692fec4634895de8f5432d0223fd1d58b877141a31ffade4af5d8b812"
+  },
+  "target_id": "proposition"
+}
